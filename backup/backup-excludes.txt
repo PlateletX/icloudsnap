@@ -1,0 +1,75 @@
+# backup-excludes.txt — 备份 ~ 时的排除清单（路径相对 ~，以 / 结尾 = 目录）
+# 用法: rsync ... --exclude-from=/path/to/backup-excludes.txt
+# 2026-12-16 更新: 第二档全部启用; 加入 VST/Vocaloid、QQ 容器、iCloud 同步项。
+
+# — 手动确定：Downloads 一开始就说好排除；Desktop/Documents 走 iCloud「桌面与文稿」同步（brctl: current=YES） —
+Downloads/
+Desktop/
+Documents/
+
+# — 缓存 / 临时：删了会自动重建 —
+Library/Caches/
+Library/Logs/
+.cache/
+.Trash/
+Library/Saved Application State/
+Library/QuickLook/
+
+# — macOS 自己的分析 / 索引缓存 —
+Library/Biome/
+Library/Metadata/
+Library/DuetExpertCenter/
+Library/Daemon Containers/
+Library/IntelligencePlatform/
+
+# — 大块、可重下的应用数据 —
+Library/Application Support/Steam/
+Library/Application Support/com.netease.163music/
+Library/Application Support/Adobe/
+Library/Application Support/Claude-3p/vm_bundles/
+Library/Application Support/Claude-3p/claude-code/
+Library/Application Support/Claude-3p/claude-code-fixed/
+Library/Application Support/Claude-3p/claude-code-vm/
+Library/Containers/com.hypergryph.arknights/
+Library/Containers/io.playcover.PlayCover/
+Library/Containers/com.tencent.qq/
+
+# — 开发工具链：可重装 —
+.rustup/
+.cargo/registry/
+go/
+.npm/
+
+# — 已由 iCloud 同步（同步≠版本备份，自己确认）—
+Library/Mobile Documents/
+Library/CloudStorage/
+Pictures/Photos Library.photoslibrary/
+Library/Messages/
+Library/Keychains/F091173C-30AA-5A86-93D9-D4336B475B79/
+
+# — 用户决定排除 —
+Library/Fonts/
+
+# — 音色库 / 声库：已排除，重装看 vst-plugin-list.md —
+Music/VST/
+Music/Vocaloid/
+Music/网易云音乐/
+
+# — 第二档（已全部启用）—
+.lmstudio/
+Parallels/
+OrbStack/
+Library/Group Containers/HUAQ24HBR6.dev.orbstack/
+Library/Application Support/CrossOver/
+Library/Application Support/notproton/
+
+# — 低价值缓存/可重建（用户确认排除）—
+Library/Application Support/CloudDocs/
+Library/Application Support/FileProvider/
+Library/Application Support/SynologyDrive/
+Library/Application Support/Microsoft Edge/
+Library/Containers/com.apple.mediaanalysisd/
+Library/Containers/com.apple.photoanalysisd/
+Library/Containers/com.apple.wallpaper.agent/
+Library/Group Containers/group.com.apple.SiriTTS/
+Library/pnpm/

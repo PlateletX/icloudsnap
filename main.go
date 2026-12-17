@@ -1,0 +1,337 @@
+package main
+
+import (
+	"bufio"
+	"bytes"
+	"fmt"
+	"html"
+	"net"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const label = "com.plateletx.icloudsnap"
+
+func homeDir() string {
+	h, err := os.UserHomeDir()
+	if err != nil || h == "" {
+		h = os.Getenv("HOME")
+	}
+	return h
+}
+
+func bundlePath() string {
+	return filepath.Join(homeDir(), "Library", "Mobile Documents", "com~apple~CloudDocs", "HomeBackup.sparsebundle")
+}
+func mountPoint() string   { return "/Volumes/HomeBackup" }
+func snapshotsDir() string { return filepath.Join(mountPoint(), "Snapshots") }
+func excludeFile() string {
+	return filepath.Join(homeDir(), ".local", "share", "backup-manifests", "backup-excludes.txt")
+}
+func logFile() string {
+	return filepath.Join(homeDir(), ".local", "share", "backup-logs", "icloudsnap.log")
+}
+
+func logLine(msg string) {
+	_ = os.MkdirAll(filepath.Dir(logFile()), 0755)
+	f, err := os.OpenFile(logFile(), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	if err != nil {
+		return
+	}
+	defer f.Close()
+	fmt.Fprintf(f, "%s %s\n", time.Now().Format("2006-01-02 15:04:05"), msg)
+}
+
+func defaultRoute() (gateway, iface string) {
+	out, _ := exec.Command("route", "-n", "get", "default").Output()
+	sc := bufio.NewScanner(bytes.NewReader(out))
+	for sc.Scan() {
+		f := strings.Fields(sc.Text())
+		if len(f) >= 2 {
+			if f[0] == "gateway:" {
+				gateway = f[1]
+			}
+			if f[0] == "interface:" {
+				iface = f[1]
+			}
+		}
+	}
+	return
+}
+
+// iPhone 个人热点是 172.20.10.0/28（网关 172.20.10.1）；
+// Android / Windows 热点常见的几段也一并算上。
+var hotspotCIDRs = []string{
+	"172.20.10.0/28",
+	"192.168.43.0/24",
+	"192.168.42.0/24",
+	"192.168.137.0/24",
+}
+
+func isHotspotGateway(gw string) (bool, string) {
+	ip := net.ParseIP(gw)
+	if ip == nil {
+		return false, ""
+	}
+	for _, c := range hotspotCIDRs {
+		_, n, err := net.ParseCIDR(c)
+		if err == nil && n.Contains(ip) {
+			return true, fmt.Sprintf("gateway %s in %s", gw, c)
+		}
+	}
+	return false, ""
+}
+
+func currentSSID() string {
+	out, _ := exec.Command("networksetup", "-getairportnetwork", "en0").Output()
+	s := strings.TrimSpace(string(out))
+	if i := strings.Index(s, ": "); i >= 0 {
+		v := strings.TrimSpace(s[i+2:])
+		if !strings.HasPrefix(v, "You are not") && !strings.HasPrefix(v, "<redacted>") {
+			return v
+		}
+	}
+	return ""
+}
+
+func detectHotspot() (bool, string) {
+	gw, _ := defaultRoute()
+	if hot, why := isHotspotGateway(gw); hot {
+		return true, why
+	}
+	ssid := strings.ToLower(currentSSID())
+	for _, k := range []string{"iphone", "android", "热点", "手机共享"} {
+		if ssid != "" && strings.Contains(ssid, k) {
+			return true, "ssid contains " + k
+		}
+	}
+	return false, ""
+}
+
+func listSnapshotDirs() []string {
+	es, err := os.ReadDir(snapshotsDir())
+	if err != nil {
+		return nil
+	}
+	var out []string
+	for _, e := range es {
+		if e.IsDir() && strings.HasPrefix(e.Name(), "20") {
+			out = append(out, e.Name())
+		}
+	}
+	sort.Sort(sort.Reverse(sort.StringSlice(out)))
+	return out
+}
+
+func keepCount() int {
+	if v := os.Getenv("ICLOUDSNAP_KEEP"); v != "" {
+		if n, err := strconv.Atoi(v); err == nil && n > 0 {
+			return n
+		}
+	}
+	return 30
+}
+
+func cmdCheck() int {
+	gw, iface := defaultRoute()
+	hot, why := detectHotspot()
+	fmt.Printf("interface=%s gateway=%s\n", iface, gw)
+	fmt.Printf("hotspot=%v %s\n", hot, why)
+	fmt.Printf("ssid=%q\n", currentSSID())
+	return 0
+}
+
+func cmdRun() int {
+	start := time.Now()
+	if hot, why := detectHotspot(); hot {
+		msg := "SKIP hotspot: " + why
+		logLine(msg)
+		fmt.Println(msg)
+		return 0
+	}
+	if _, err := os.Stat(bundlePath()); err != nil {
+		msg := "ERROR bundle not found: " + bundlePath()
+		logLine(msg)
+		fmt.Println(msg)
+		return 1
+	}
+	fmt.Println("attaching", bundlePath())
+	if out, err := exec.Command("hdiutil", "attach", "-nobrowse", "-mountpoint", mountPoint(), bundlePath()).CombinedOutput(); err != nil {
+		msg := "ERROR hdiutil attach: " + strings.TrimSpace(string(out))
+		logLine(msg)
+		fmt.Println(msg)
+		return 1
+	}
+	attached := true
+	detach := func() {
+		if attached {
+			_, _ = exec.Command("hdiutil", "detach", mountPoint()).CombinedOutput()
+			attached = false
+		}
+	}
+	defer detach()
+
+	ds := listSnapshotDirs()
+	prev := ""
+	if len(ds) > 0 {
+		prev = filepath.Join(snapshotsDir(), ds[0])
+	}
+	stamp := time.Now().Format("20060102-150405")
+	newdir := filepath.Join(snapshotsDir(), stamp)
+	if err := os.MkdirAll(newdir, 0755); err != nil {
+		logLine("ERROR mkdir: " + err.Error())
+		fmt.Println(err)
+		return 1
+	}
+	args := []string{"-aE", "--stats", "--delete"}
+	if prev != "" {
+		args = append(args, "--link-dest="+prev)
+	}
+	args = append(args, "--exclude-from="+excludeFile(), homeDir()+"/", newdir+"/")
+	out, err := exec.Command("rsync", args...).CombinedOutput()
+	if err != nil {
+		logLine("FAIL rsync: " + strings.TrimSpace(string(out)))
+		fmt.Println(string(out))
+		return 1
+	}
+	latest := filepath.Join(snapshotsDir(), "latest")
+	_ = os.Remove(latest)
+	_ = os.Symlink(stamp, latest)
+
+	keep := keepCount()
+	ds2 := listSnapshotDirs()
+	for i := keep; i < len(ds2); i++ {
+		_ = os.RemoveAll(filepath.Join(snapshotsDir(), ds2[i]))
+		logLine("prune " + ds2[i])
+	}
+	out, err = exec.Command("hdiutil", "detach", mountPoint()).CombinedOutput()
+	attached = false
+	if err != nil {
+		logLine("WARN detach: " + strings.TrimSpace(string(out)))
+	}
+	msg := fmt.Sprintf("OK snapshot %s duration %s", stamp, time.Since(start).Round(time.Millisecond))
+	logLine(msg)
+	fmt.Println(msg)
+	return 0
+}
+
+func cmdStatus() int {
+	fmt.Printf("bundle: %s (exists=%v)\n", bundlePath(), func() bool { _, e := os.Stat(bundlePath()); return e == nil }())
+	ds := listSnapshotDirs()
+	if len(ds) == 0 {
+		fmt.Println("snapshots: (none)")
+	} else {
+		fmt.Printf("snapshots (%d): %s\n", len(ds), strings.Join(ds, ", "))
+	}
+	b, err := os.ReadFile(logFile())
+	if err == nil {
+		lines := strings.Split(strings.TrimRight(string(b), "\n"), "\n")
+		if len(lines) > 30 {
+			lines = lines[len(lines)-30:]
+		}
+		fmt.Println("--- log tail ---")
+		fmt.Println(strings.Join(lines, "\n"))
+	}
+	return 0
+}
+
+func cmdInstallAgent() int {
+	exe, err := os.Executable()
+	if err != nil {
+		fmt.Println("ERROR: cannot find own executable:", err)
+		return 1
+	}
+	plistPath := filepath.Join(homeDir(), "Library", "LaunchAgents", label+".plist")
+	if err := os.MkdirAll(filepath.Dir(plistPath), 0755); err != nil {
+		fmt.Println(err)
+		return 1
+	}
+	_ = os.MkdirAll(filepath.Dir(logFile()), 0755)
+	plist := fmt.Sprintf(`<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>%s</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>%s</string>
+    <string>run</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>3</integer>
+    <key>Minute</key><integer>30</integer>
+  </dict>
+  <key>StandardOutPath</key><string>%s</string>
+  <key>StandardErrorPath</key><string>%s</string>
+</dict>
+</plist>
+`, label, html.EscapeString(exe), html.EscapeString(logFile()), html.EscapeString(logFile()))
+	if err := os.WriteFile(plistPath, []byte(plist), 0644); err != nil {
+		fmt.Println(err)
+		return 1
+	}
+	uid := fmt.Sprintf("gui/%d", os.Getuid())
+	_ = exec.Command("launchctl", "bootout", uid+"/"+label).Run()
+	if out, err := exec.Command("launchctl", "bootstrap", uid, plistPath).CombinedOutput(); err != nil {
+		fmt.Println("launchctl bootstrap:", err, strings.TrimSpace(string(out)))
+		return 1
+	}
+	fmt.Println("installed:", plistPath)
+	fmt.Println("daily at 03:30;  log:", logFile())
+	return 0
+}
+
+func cmdUninstallAgent() int {
+	uid := fmt.Sprintf("gui/%d", os.Getuid())
+	_ = exec.Command("launchctl", "bootout", uid+"/"+label).Run()
+	plistPath := filepath.Join(homeDir(), "Library", "LaunchAgents", label+".plist")
+	if err := os.Remove(plistPath); err != nil && !os.IsNotExist(err) {
+		fmt.Println(err)
+	}
+	fmt.Println("uninstalled")
+	return 0
+}
+
+func usage() {
+	fmt.Println(`icloudsnap — iCloud Drive 内加密 sparsebundle 的时间点快照
+
+用法:
+  icloudsnap check           查看当前网关/SSID 是否判为移动热点
+  icloudsnap run             跑一次快照（热点则跳过）
+  icloudsnap status          看最近日志和已有快照
+  icloudsnap install-agent   安装每天 03:30 的 LaunchAgent
+  icloudsnap uninstall-agent 卸载 LaunchAgent
+
+环境变量: ICLOUDSNAP_KEEP 保留快照数（默认 30）`)
+}
+
+func main() {
+	if len(os.Args) < 2 {
+		usage()
+		return
+	}
+	switch os.Args[1] {
+	case "run":
+		os.Exit(cmdRun())
+	case "check":
+		os.Exit(cmdCheck())
+	case "status":
+		os.Exit(cmdStatus())
+	case "install-agent":
+		os.Exit(cmdInstallAgent())
+	case "uninstall-agent":
+		os.Exit(cmdUninstallAgent())
+	case "help", "-h", "--help":
+		usage()
+	default:
+		fmt.Fprintf(os.Stderr, "unknown command: %s\n", os.Args[1])
+		usage()
+		os.Exit(2)
+	}
+}

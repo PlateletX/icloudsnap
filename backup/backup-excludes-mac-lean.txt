@@ -1,0 +1,67 @@
+# backup-excludes-mac-lean.txt — 把 backup-excludes.txt 的排除映射到整机根路径（相对 /）
+# 仅 backup-mac-snapshots-to-icloud.sh lean 模式使用
+
+# backup-excludes.txt — 备份 ~ 时的排除清单（路径相对 ~，以 / 结尾 = 目录）
+# 用法: rsync ... --exclude-from=/path/to/backup-excludes.txt
+# 2026-12-16 更新: 第二档全部启用; 加入 VST/Vocaloid、QQ 容器、iCloud 同步项。
+
+# — 手动确定：Downloads 一开始就说好排除；Desktop/Documents 走 iCloud「桌面与文稿」同步（brctl: current=YES） —
+Users/plateletx/Downloads/
+Users/plateletx/Desktop/
+Users/plateletx/Documents/
+
+# — 缓存 / 临时：删了会自动重建 —
+Users/plateletx/Library/Caches/
+Users/plateletx/Library/Logs/
+Users/plateletx/.cache/
+Users/plateletx/.Trash/
+Users/plateletx/Library/Saved Application State/
+Users/plateletx/Library/QuickLook/
+
+# — macOS 自己的分析 / 索引缓存 —
+Users/plateletx/Library/Biome/
+Users/plateletx/Library/Metadata/
+Users/plateletx/Library/DuetExpertCenter/
+Users/plateletx/Library/Daemon Containers/
+Users/plateletx/Library/IntelligencePlatform/
+
+# — 大块、可重下的应用数据 —
+Users/plateletx/Library/Application Support/Steam/
+Users/plateletx/Library/Application Support/com.netease.163music/
+Users/plateletx/Library/Application Support/Adobe/
+Users/plateletx/Library/Application Support/Claude-3p/vm_bundles/
+Users/plateletx/Library/Application Support/Claude-3p/claude-code/
+Users/plateletx/Library/Application Support/Claude-3p/claude-code-fixed/
+Users/plateletx/Library/Application Support/Claude-3p/claude-code-vm/
+Users/plateletx/Library/Containers/com.hypergryph.arknights/
+Users/plateletx/Library/Containers/io.playcover.PlayCover/
+Users/plateletx/Library/Containers/com.tencent.qq/
+
+# — 开发工具链：可重装 —
+Users/plateletx/.rustup/
+Users/plateletx/.cargo/registry/
+Users/plateletx/go/
+Users/plateletx/.npm/
+
+# — 已由 iCloud 同步（同步≠版本备份，自己确认）—
+Users/plateletx/Library/Mobile Documents/
+Users/plateletx/Library/CloudStorage/
+Users/plateletx/Pictures/Photos Library.photoslibrary/
+Users/plateletx/Library/Messages/
+Users/plateletx/Library/Keychains/F091173C-30AA-5A86-93D9-D4336B475B79/
+
+# — 用户决定排除 —
+Users/plateletx/Library/Fonts/
+Users/plateletx/Library/Keychains/login.keychain-db
+
+# — 音色库 / 声库：已排除，重装看 vst-plugin-list.md —
+Users/plateletx/Music/VST/
+Users/plateletx/Music/Vocaloid/
+
+# — 第二档（已全部启用）—
+Users/plateletx/.lmstudio/
+Users/plateletx/Parallels/
+Users/plateletx/OrbStack/
+Users/plateletx/Library/Group Containers/HUAQ24HBR6.dev.orbstack/
+Users/plateletx/Library/Application Support/CrossOver/
+Users/plateletx/Library/Application Support/notproton/

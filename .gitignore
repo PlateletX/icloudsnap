@@ -1,0 +1,5 @@
+# build artifact (installed to ~/.local/bin/icloudsnap instead)
+/icloudsnap
+
+.DS_Store
+*.log

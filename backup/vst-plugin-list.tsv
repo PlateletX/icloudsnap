@@ -1,0 +1,120 @@
+type	name	version	bundle_id	path
+VST2	AmpliTube 5	5.8.2	com.ikmultimedia.AmpliTube5	/Library/Audio/Plug-Ins/VST/AmpliTube 5.vst
+VST2	Archetype Mateus Asato	1.1.0	com.NeuralDSP.ArchetypeMateusAsato	/Library/Audio/Plug-Ins/VST/Archetype Mateus Asato.vst
+VST2	KClip3	3.6.4	com.Kazrog.KClip3	/Library/Audio/Plug-Ins/VST/KClip3.vst
+VST2	Black Box Analog Design HG-2	1.10.2	com.plugin-alliance.vst2.blackboxanalogdesignhg2	/Library/Audio/Plug-Ins/VST/Plugin Alliance/Black Box Analog Design HG-2.vst
+VST2	VOCALOID5 VSTi	5.0.3	com.yamaha.VOCALOID5-VSTi	/Library/Audio/Plug-Ins/VST/VOCALOID5 VSTi.vst
+VST2	ValhallaDelay	2.5.1	com.ValhallaDSP.ValhallaDelay	/Library/Audio/Plug-Ins/VST/ValhallaDelay.vst
+VST2	ValhallaFreqEcho	1.2.8	com.ValhallaDSP.ValhallaFreqEcho	/Library/Audio/Plug-Ins/VST/ValhallaFreqEcho.vst
+VST2	ValhallaPlate	1.6.8	com.ValhallaDSP.ValhallaPlate	/Library/Audio/Plug-Ins/VST/ValhallaPlate.vst
+VST2	ValhallaRoom	2.0.0	com.ValhallaDSP.ValhallaRoom	/Library/Audio/Plug-Ins/VST/ValhallaRoom_x64.vst
+VST2	ValhallaShimmer	1.3.0	com.ValhallaDSP.ValhallaShimmer	/Library/Audio/Plug-Ins/VST/ValhallaShimmer_x64.vst
+VST2	ValhallaSpaceModulator	1.2.8	com.ValhallaDSP.ValhallaSpaceModulator	/Library/Audio/Plug-Ins/VST/ValhallaSpaceModulator.vst
+VST2	ValhallaSupermassive	3.0.0	com.ValhallaDSP.ValhallaSupermassive	/Library/Audio/Plug-Ins/VST/ValhallaSupermassive.vst
+VST2	ValhallaUberMod	1.2.8	com.ValhallaDSP.ValhallaUberMod	/Library/Audio/Plug-Ins/VST/ValhallaUberMod_x64.vst
+VST2	ValhallaVintageVerb	4.0.0	com.ValhallaDSP.ValhallaVintageVerb	/Library/Audio/Plug-Ins/VST/ValhallaVintageVerb_x64.vst
+VST2	mvMeter2	2.7.3	com.TBProAudio.vst.mvMeter2	/Library/Audio/Plug-Ins/VST/mvMeter2.vst
+VST3	AmpliTube 5	5.8.2	com.ikmultimedia.AmpliTube5	/Library/Audio/Plug-Ins/VST3/AmpliTube 5.vst3
+VST3	Archetype Mateus Asato	1.1.0	com.NeuralDSP.ArchetypeMateusAsato	/Library/Audio/Plug-Ins/VST3/Archetype Mateus Asato.vst3
+VST3	Black Box Analog Design HG-2	1.10.2	com.plugin-alliance.vst3.blackboxanalogdesignhg2	/Library/Audio/Plug-Ins/VST3/Black Box Analog Design HG-2.vst3
+VST3	FabFilter Pro-C 3	3.02	com.fabfilter.Pro-C.Vst3.3	/Library/Audio/Plug-Ins/VST3/FabFilter Pro-C 3.vst3
+VST3	FabFilter Pro-DS	1.32	com.fabfilter.Pro-DS.Vst3.1	/Library/Audio/Plug-Ins/VST3/FabFilter Pro-DS.vst3
+VST3	FabFilter Pro-G	1.42	com.fabfilter.Pro-G.Vst3.1	/Library/Audio/Plug-Ins/VST3/FabFilter Pro-G.vst3
+VST3	FabFilter Pro-L 2	2.26	com.fabfilter.Pro-L.Vst3.2	/Library/Audio/Plug-Ins/VST3/FabFilter Pro-L 2.vst3
+VST3	FabFilter Pro-MB	1.33	com.fabfilter.Pro-MB.Vst3.1	/Library/Audio/Plug-Ins/VST3/FabFilter Pro-MB.vst3
+VST3	FabFilter Pro-Q 4	4.13	com.fabfilter.Pro-Q.Vst3.4	/Library/Audio/Plug-Ins/VST3/FabFilter Pro-Q 4.vst3
+VST3	FabFilter Pro-R 2	2.06	com.fabfilter.Pro-R.Vst3.2	/Library/Audio/Plug-Ins/VST3/FabFilter Pro-R 2.vst3
+VST3	FabFilter Saturn 2	2.13	com.fabfilter.Saturn.Vst3.2	/Library/Audio/Plug-Ins/VST3/FabFilter Saturn 2.vst3
+VST3	FabFilter Timeless 3	3.10	com.fabfilter.Timeless.Vst3.3	/Library/Audio/Plug-Ins/VST3/FabFilter Timeless 3.vst3
+VST3	KClip3	3.6.4	com.Kazrog.KClip3	/Library/Audio/Plug-Ins/VST3/KClip3.vst3
+VST3	Kontakt 8	8.14.1	com.native-instruments.kontakt-8.vst3	/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3
+VST3	Melodyne	5.4.2	com.celemony.melodyne.vst3	/Library/Audio/Plug-Ins/VST3/Melodyne.vst3
+VST3	Superior Drummer 3	3.4.4	com.toontrack.superior3	/Library/Audio/Plug-Ins/VST3/Superior Drummer 3.vst3
+VST3	ValhallaDelay	2.5.1	com.ValhallaDSP.ValhallaDelay	/Library/Audio/Plug-Ins/VST3/ValhallaDelay.vst3
+VST3	ValhallaFreqEcho	1.2.8	com.ValhallaDSP.ValhallaFreqEcho	/Library/Audio/Plug-Ins/VST3/ValhallaFreqEcho.vst3
+VST3	ValhallaPlate	1.6.8	com.ValhallaDSP.ValhallaPlate	/Library/Audio/Plug-Ins/VST3/ValhallaPlate.vst3
+VST3	ValhallaRoom	2.0.0	com.ValhallaDSP.ValhallaRoom	/Library/Audio/Plug-Ins/VST3/ValhallaRoom.vst3
+VST3	ValhallaShimmer	1.3.0	com.ValhallaDSP.ValhallaShimmer	/Library/Audio/Plug-Ins/VST3/ValhallaShimmer.vst3
+VST3	ValhallaSpaceModulator	1.2.8	com.ValhallaDSP.ValhallaSpaceModulator	/Library/Audio/Plug-Ins/VST3/ValhallaSpaceModulator.vst3
+VST3	ValhallaSupermassive	3.0.0	com.ValhallaDSP.ValhallaSupermassive	/Library/Audio/Plug-Ins/VST3/ValhallaSupermassive.vst3
+VST3	ValhallaUberMod	1.2.8	com.ValhallaDSP.ValhallaUberMod	/Library/Audio/Plug-Ins/VST3/ValhallaUberMod.vst3
+VST3	ValhallaVintageVerb	4.0.0	com.ValhallaDSP.ValhallaVintageVerb	/Library/Audio/Plug-Ins/VST3/ValhallaVintageVerb.vst3
+VST3	mvMeter2	2.7.3	com.TBProAudio.vst3.mvMeter2	/Library/Audio/Plug-Ins/VST3/mvMeter2.vst3
+VST3	soothe3	1.0.5	com.oeksound.soothe3	/Library/Audio/Plug-Ins/VST3/soothe3.vst3
+VST3	uaudio_175_b	1.0.11	com.uaudio.effects.U3CK	/Library/Audio/Plug-Ins/VST3/uaudio_175_b.vst3
+VST3	uaudio_176	1.0.11	com.uaudio.effects.U3CM	/Library/Audio/Plug-Ins/VST3/uaudio_176.vst3
+VST3	uaudio_ampex_atr-102_tape	1.0.10	com.uaudio.effects.U39R	/Library/Audio/Plug-Ins/VST3/uaudio_ampex_atr-102_tape.vst3
+VST3	uaudio_capitol_chambers	1.0.9	com.uaudio.effects.U3CI	/Library/Audio/Plug-Ins/VST3/uaudio_capitol_chambers.vst3
+VST3	uaudio_emt_140	1.0.0	com.uaudio.effects.U33F	/Library/Audio/Plug-Ins/VST3/uaudio_emt_140.vst3
+VST3	uaudio_la3a	1.0.15	com.uaudio.effects.U365	/Library/Audio/Plug-Ins/VST3/uaudio_la3a.vst3
+VST3	uaudio_lexicon_224	1.4.16	com.uaudio.effects.U39N	/Library/Audio/Plug-Ins/VST3/uaudio_lexicon_224.vst3
+VST3	uaudio_manley_massive_passive	1.0.7	com.uaudio.effects.U391	/Library/Audio/Plug-Ins/VST3/uaudio_manley_massive_passive.vst3
+VST3	uaudio_manley_massive_passive_m	1.0.7	com.uaudio.effects.U393	/Library/Audio/Plug-Ins/VST3/uaudio_manley_massive_passive_m.vst3
+VST3	uaudio_pultec_eqp-1a	1.2.16	com.uaudio.effects.U3AN	/Library/Audio/Plug-Ins/VST3/uaudio_pultec_eqp-1a.vst3
+VST3	uaudio_pultec_hlf-3c	1.2.16	com.uaudio.effects.U3AP	/Library/Audio/Plug-Ins/VST3/uaudio_pultec_hlf-3c.vst3
+VST3	uaudio_pultec_meq-5	1.2.16	com.uaudio.effects.U3AR	/Library/Audio/Plug-Ins/VST3/uaudio_pultec_meq-5.vst3
+VST3	uaudio_ssl_e_channel_strip	1.0.5	com.uaudio.effects.U3BW	/Library/Audio/Plug-Ins/VST3/uaudio_ssl_e_channel_strip.vst3
+VST3	uaudio_ssl_g_bus_compressor	1.0.5	com.uaudio.effects.U3BY	/Library/Audio/Plug-Ins/VST3/uaudio_ssl_g_bus_compressor.vst3
+VST3	uaudio_teletronix_la-2	1.3.16	com.uaudio.effects.U3A5	/Library/Audio/Plug-Ins/VST3/uaudio_teletronix_la-2.vst3
+VST3	uaudio_teletronix_la-2a_gray	1.3.16	com.uaudio.effects.U3A7	/Library/Audio/Plug-Ins/VST3/uaudio_teletronix_la-2a_gray.vst3
+VST3	uaudio_teletronix_la-2a_silver	1.3.16	com.uaudio.effects.U3A9	/Library/Audio/Plug-Ins/VST3/uaudio_teletronix_la-2a_silver.vst3
+VST3	uaudio_ua_1176_rev_a	1.3.16	com.uaudio.effects.U39V	/Library/Audio/Plug-Ins/VST3/uaudio_ua_1176_rev_a.vst3
+VST3	uaudio_ua_1176ae	1.3.16	com.uaudio.effects.U39Z	/Library/Audio/Plug-Ins/VST3/uaudio_ua_1176ae.vst3
+VST3	uaudio_ua_1176ln_rev_e	1.3.16	com.uaudio.effects.U39X	/Library/Audio/Plug-Ins/VST3/uaudio_ua_1176ln_rev_e.vst3
+AU	ChannelsRenderer	2.1.13	com.Apple.ASAFChannelsRenderer	/Library/Audio/Plug-Ins/Components/ASAF Channels Renderer.component
+AU	Channels	2.1.13	com.Apple.ASAFChannels	/Library/Audio/Plug-Ins/Components/ASAF Channels.component
+AU	Export	2.1.13	com.Apple.ASAFExport	/Library/Audio/Plug-Ins/Components/ASAF Export.component
+AU	ObjectRenderer	2.1.13	com.Apple.ASAFObjectRenderer	/Library/Audio/Plug-Ins/Components/ASAF Object Renderer.component
+AU	ObjectToScene	2.1.13	com.Apple.ASAFObjectToScene	/Library/Audio/Plug-Ins/Components/ASAF Object to Scene.component
+AU	Object	2.1.13	com.Apple.ASAFObject	/Library/Audio/Plug-Ins/Components/ASAF Object.component
+AU	Panner	2.1.13	com.Apple.ASAFPanner	/Library/Audio/Plug-Ins/Components/ASAF Panner.component
+AU	SceneRenderer	2.1.13	com.Apple.ASAFSceneRenderer	/Library/Audio/Plug-Ins/Components/ASAF Scene Renderer.component
+AU	Scene	2.1.13	com.Apple.ASAFScene	/Library/Audio/Plug-Ins/Components/ASAF Scene.component
+AU	AmpliTube 5	5.8.2	com.ikmultimedia.AmpliTube5	/Library/Audio/Plug-Ins/Components/AmpliTube 5.component
+AU	Archetype Mateus Asato	1.1.0	com.NeuralDSP.ArchetypeMateusAsato	/Library/Audio/Plug-Ins/Components/Archetype Mateus Asato.component
+AU	Black Box Analog Design HG-2	1.10.2	com.plugin-alliance.au.blackboxanalogdesignhg2	/Library/Audio/Plug-Ins/Components/Black Box Analog Design HG-2.component
+AU	FabFilter Pro-C 3	3.02	com.fabfilter.Pro-C.AU.3	/Library/Audio/Plug-Ins/Components/FabFilter Pro-C 3.component
+AU	FabFilter Pro-DS	1.32	com.fabfilter.Pro-DS.AU.1	/Library/Audio/Plug-Ins/Components/FabFilter Pro-DS.component
+AU	FabFilter Pro-G	1.42	com.fabfilter.Pro-G.AU.1	/Library/Audio/Plug-Ins/Components/FabFilter Pro-G.component
+AU	FabFilter Pro-L 2	2.26	com.fabfilter.Pro-L.AU.2	/Library/Audio/Plug-Ins/Components/FabFilter Pro-L 2.component
+AU	FabFilter Pro-MB	1.33	com.fabfilter.Pro-MB.AU.1	/Library/Audio/Plug-Ins/Components/FabFilter Pro-MB.component
+AU	FabFilter Pro-Q 4	4.13	com.fabfilter.Pro-Q.AU.4	/Library/Audio/Plug-Ins/Components/FabFilter Pro-Q 4.component
+AU	FabFilter Pro-R 2	2.06	com.fabfilter.Pro-R.AU.2	/Library/Audio/Plug-Ins/Components/FabFilter Pro-R 2.component
+AU	FabFilter Saturn 2	2.13	com.fabfilter.Saturn.AU.2	/Library/Audio/Plug-Ins/Components/FabFilter Saturn 2.component
+AU	FabFilter Timeless 3	3.10	com.fabfilter.Timeless.AU.3	/Library/Audio/Plug-Ins/Components/FabFilter Timeless 3.component
+AU	KClip3	3.6.4	com.Kazrog.KClip3	/Library/Audio/Plug-Ins/Components/KClip3.component
+AU	Kontakt 8	8.14.1	com.native-instruments.kontakt-8.component	/Library/Audio/Plug-Ins/Components/Kontakt 8.component
+AU	Melodyne	5.4.2	com.celemony.melodyne.au	/Library/Audio/Plug-Ins/Components/Melodyne.component
+AU	Superior Drummer 3	3.4.4	com.toontrack.superior3	/Library/Audio/Plug-Ins/Components/Superior Drummer 3.component
+AU	VOCALOID5 AU	5.0.3	com.yamaha.VOCALOID5-AU	/Library/Audio/Plug-Ins/Components/VOCALOID5 AU.component
+AU	ValhallaDelay	2.5.1	com.ValhallaDSP.ValhallaDelay	/Library/Audio/Plug-Ins/Components/ValhallaDelay.component
+AU	ValhallaFreqEcho	1.2.8	com.ValhallaDSP.ValhallaFreqEcho	/Library/Audio/Plug-Ins/Components/ValhallaFreqEcho.component
+AU	ValhallaPlate	1.6.8	com.ValhallaDSP.ValhallaPlate	/Library/Audio/Plug-Ins/Components/ValhallaPlate.component
+AU	ValhallaRoom	2.0.0	com.ValhallaDSP.ValhallaRoom	/Library/Audio/Plug-Ins/Components/ValhallaRoomAU64.component
+AU	ValhallaShimmer	1.3.0	com.ValhallaDSP.ValhallaShimmer	/Library/Audio/Plug-Ins/Components/ValhallaShimmerAU64.component
+AU	ValhallaSpaceModulator	1.2.8	com.ValhallaDSP.ValhallaSpaceModulator	/Library/Audio/Plug-Ins/Components/ValhallaSpaceModulator.component
+AU	ValhallaSupermassive	3.0.0	com.ValhallaDSP.ValhallaSupermassive	/Library/Audio/Plug-Ins/Components/ValhallaSupermassive.component
+AU	ValhallaUberMod	1.2.8	com.ValhallaDSP.ValhallaUberMod	/Library/Audio/Plug-Ins/Components/ValhallaUberModAU64.component
+AU	ValhallaVintageVerb	4.0.0	com.ValhallaDSP.ValhallaVintageVerb	/Library/Audio/Plug-Ins/Components/ValhallaVintageVerbAU64.component
+AU	mvMeter2	2.7.3	com.TBProAudio.audiounit.mvMeter2	/Library/Audio/Plug-Ins/Components/mvMeter2.component
+AU	soothe3	1.0.5	com.oeksound.soothe3	/Library/Audio/Plug-Ins/Components/soothe3.component
+AU	uaudio_175_b	1.0.11	com.uaudio.effects.U3CK	/Library/Audio/Plug-Ins/Components/uaudio_175_b.component
+AU	uaudio_176	1.0.11	com.uaudio.effects.U3CM	/Library/Audio/Plug-Ins/Components/uaudio_176.component
+AU	uaudio_ampex_atr-102_tape	1.0.10	com.uaudio.effects.U39R	/Library/Audio/Plug-Ins/Components/uaudio_ampex_atr-102_tape.component
+AU	uaudio_capitol_chambers	1.0.9	com.uaudio.effects.U3CI	/Library/Audio/Plug-Ins/Components/uaudio_capitol_chambers.component
+AU	uaudio_emt_140	1.0.0	com.uaudio.effects.U33F	/Library/Audio/Plug-Ins/Components/uaudio_emt_140.component
+AU	uaudio_la3a	1.0.15	com.uaudio.effects.U365	/Library/Audio/Plug-Ins/Components/uaudio_la3a.component
+AU	uaudio_lexicon_224	1.4.16	com.uaudio.effects.U39N	/Library/Audio/Plug-Ins/Components/uaudio_lexicon_224.component
+AU	uaudio_manley_massive_passive	1.0.7	com.uaudio.effects.U391	/Library/Audio/Plug-Ins/Components/uaudio_manley_massive_passive.component
+AU	uaudio_manley_massive_passive_m	1.0.7	com.uaudio.effects.U393	/Library/Audio/Plug-Ins/Components/uaudio_manley_massive_passive_m.component
+AU	uaudio_pultec_eqp-1a	1.2.16	com.uaudio.effects.U3AN	/Library/Audio/Plug-Ins/Components/uaudio_pultec_eqp-1a.component
+AU	uaudio_pultec_hlf-3c	1.2.16	com.uaudio.effects.U3AP	/Library/Audio/Plug-Ins/Components/uaudio_pultec_hlf-3c.component
+AU	uaudio_pultec_meq-5	1.2.16	com.uaudio.effects.U3AR	/Library/Audio/Plug-Ins/Components/uaudio_pultec_meq-5.component
+AU	uaudio_ssl_e_channel_strip	1.0.5	com.uaudio.effects.U3BW	/Library/Audio/Plug-Ins/Components/uaudio_ssl_e_channel_strip.component
+AU	uaudio_ssl_g_bus_compressor	1.0.5	com.uaudio.effects.U3BY	/Library/Audio/Plug-Ins/Components/uaudio_ssl_g_bus_compressor.component
+AU	uaudio_teletronix_la-2	1.3.16	com.uaudio.effects.U3A5	/Library/Audio/Plug-Ins/Components/uaudio_teletronix_la-2.component
+AU	uaudio_teletronix_la-2a_gray	1.3.16	com.uaudio.effects.U3A7	/Library/Audio/Plug-Ins/Components/uaudio_teletronix_la-2a_gray.component
+AU	uaudio_teletronix_la-2a_silver	1.3.16	com.uaudio.effects.U3A9	/Library/Audio/Plug-Ins/Components/uaudio_teletronix_la-2a_silver.component
+AU	uaudio_ua_1176_rev_a	1.3.16	com.uaudio.effects.U39V	/Library/Audio/Plug-Ins/Components/uaudio_ua_1176_rev_a.component
+AU	uaudio_ua_1176ae	1.3.16	com.uaudio.effects.U39Z	/Library/Audio/Plug-Ins/Components/uaudio_ua_1176ae.component
+AU	uaudio_ua_1176ln_rev_e	1.3.16	com.uaudio.effects.U39X	/Library/Audio/Plug-Ins/Components/uaudio_ua_1176ln_rev_e.component
