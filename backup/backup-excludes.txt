@@ -73,3 +73,5 @@ Library/Containers/com.apple.photoanalysisd/
 Library/Containers/com.apple.wallpaper.agent/
 Library/Group Containers/group.com.apple.SiriTTS/
 Library/pnpm/
+Library/Group Containers/group.com.apple.CoreSpeech/
+Library/Group Containers/group.com.apple.secure-control-center-preferences/

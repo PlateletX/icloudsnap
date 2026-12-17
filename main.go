@@ -231,7 +231,7 @@ func cmdRun() int {
 		fmt.Println(err)
 		return 1
 	}
-	args := []string{"-a", "--stats", "--delete"}
+	args := []string{"-a", "--no-specials", "--no-devices", "--stats", "--delete"}
 	if prev != "" {
 		args = append(args, "--link-dest="+prev)
 	}

@@ -27,11 +27,11 @@ PREV="$(ls -1dt "$SNAPS"/20*/ 2>/dev/null | head -1 || true)"
 
 if [ -n "$PREV" ] && [ -d "$PREV" ]; then
   echo "==> 上一份快照: $PREV"
-  rsync -a --stats --delete "--link-dest=${PREV%/}" \
+  rsync -a --no-specials --no-devices --stats --delete "--link-dest=${PREV%/}" \
     --exclude-from="$EXCLUDE_FILE" "$HOME/" "$NEW/"
 else
   echo "==> 首份快照"
-  rsync -a --stats --delete --exclude-from="$EXCLUDE_FILE" "$HOME/" "$NEW/"
+  rsync -a --no-specials --no-devices --stats --delete --exclude-from="$EXCLUDE_FILE" "$HOME/" "$NEW/"
 fi
 
 ln -sfn "$STAMP" "$SNAPS/latest"
