@@ -134,7 +134,7 @@ func keepCount() int {
 			return n
 		}
 	}
-	return 30
+	return 10
 }
 
 func cmdCheck() int {
@@ -308,7 +308,7 @@ func usage() {
   icloudsnap install-agent   安装每天 03:30 的 LaunchAgent
   icloudsnap uninstall-agent 卸载 LaunchAgent
 
-环境变量: ICLOUDSNAP_KEEP 保留快照数（默认 30）`)
+环境变量: ICLOUDSNAP_KEEP 保留快照数（默认 10）`)
 }
 
 func main() {

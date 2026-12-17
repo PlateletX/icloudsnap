@@ -14,7 +14,7 @@ USER_HOME="$(dscl . -read "/Users/$WHO" NFSHomeDirectory | awk '{print $2}')"
 BUNDLE="$USER_HOME/Library/Mobile Documents/com~apple~CloudDocs/HomeBackup.sparsebundle"
 VOL="/Volumes/HomeBackup"
 SNAPS="$VOL/MachineSnapshots"
-KEEP="${KEEP:-5}"
+KEEP="${KEEP:-10}"
 MODE="${1:-full}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 

@@ -3,14 +3,14 @@
 # Time Machine 式的版本快照：每次运行，在 iCloud Drive 的 HomeBackup.sparsebundle 里
 # 留一份按时间的快照。用 rsync --link-dest 硬链接未改动文件，所以几乎只占一份的空间。
 # 用法: bash backup-home-snapshots-to-icloud.sh            (先跑过 backup-home-to-icloud.sh 建好包)
-#       KEEP=14 bash backup-home-snapshots-to-icloud.sh     (保留份数，默认 14)
+#       KEEP=10 bash backup-home-snapshots-to-icloud.sh     (保留份数，默认 10)
 set -euo pipefail
 
 CLOUD="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
 BUNDLE="$CLOUD/HomeBackup.sparsebundle"
 VOL="/Volumes/HomeBackup"
 SNAPS="$VOL/Snapshots"
-KEEP="${KEEP:-14}"
+KEEP="${KEEP:-10}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 EXCLUDE_FILE="$SCRIPT_DIR/backup-excludes.txt"
 

@@ -19,7 +19,7 @@ if [ "${1:-}" = "-n" ] || [ "${1:-}" = "--dry-run" ]; then DRY=1; fi
 
 if [ ! -d "$BUNDLE" ]; then
   if [ "$DRY" = 1 ]; then echo "==> [演练] 将创建加密 sparsebundle: $BUNDLE"; exit 0; fi
-  # sparsebundle 的 size 是容量上限（稀疏，写到多少占多少）。~ 快照约 3.5G，30 份增量 100g 足够；可用 hdiutil resize 再扩。
+  # sparsebundle 的 size 是容量上限（稀疏，写到多少占多少）。~ 快照约 3.5G，10 份增量 100g 足够；可用 hdiutil resize 再扩。
   echo "==> 首次: 创建加密 sparsebundle (会提示设置密码, 密码务必记牢)"
   hdiutil create -type SPARSEBUNDLE -fs APFS -size "${BUNDLE_SIZE:-100g}" -encryption AES-256 \
     -volname HomeBackup "$BUNDLE"

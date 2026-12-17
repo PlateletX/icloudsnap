@@ -17,7 +17,7 @@ Drive 里 `HomeBackup.sparsebundle` 的 `rsync --link-dest` 时间点快照。
     icloudsnap install-agent    安装每天 03:30 的 LaunchAgent（~/Library/LaunchAgents/com.plateletx.icloudsnap.plist）
     icloudsnap uninstall-agent  卸载 LaunchAgent
 
-环境变量 `ICLOUDSNAP_KEEP`：保留快照数，默认 30（一天一份 = 一个月）。
+环境变量 `ICLOUDSNAP_KEEP`：保留快照数，默认 10。
 
 ## 热点判断
 
