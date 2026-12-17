@@ -15,6 +15,7 @@ Drive 里 `HomeBackup.sparsebundle` 的 `rsync --link-dest` 时间点快照。
     icloudsnap run              跑一次快照（热点则跳过，写日志）
     icloudsnap status           看最近日志和已有快照
     icloudsnap install-agent    安装每天 03:30 的 LaunchAgent（~/Library/LaunchAgents/com.plateletx.icloudsnap.plist）
+    icloudsnap set-passphrase   把稀疏包密码存进登录钥匙串（run 时 hdiutil -stdinpass 用）
     icloudsnap uninstall-agent  卸载 LaunchAgent
 
 环境变量 `ICLOUDSNAP_KEEP`：保留快照数，默认 10。

@@ -36,10 +36,10 @@ fi
 
 if [ -n "$PREV" ] && [ -d "$PREV" ]; then
   echo "==> 上一份快照: $PREV"
-  rsync -aE --stats --delete "--link-dest=${PREV%/}" "${EXCLUDES[@]}" / "$NEW/"
+  rsync -a --stats --delete "--link-dest=${PREV%/}" "${EXCLUDES[@]}" / "$NEW/"
 else
   echo "==> 首份整机快照"
-  rsync -aE --stats --delete "${EXCLUDES[@]}" / "$NEW/"
+  rsync -a --stats --delete "${EXCLUDES[@]}" / "$NEW/"
 fi
 
 ln -sfn "$STAMP" "$SNAPS/latest"

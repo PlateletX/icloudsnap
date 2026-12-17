@@ -16,6 +16,7 @@ import (
 )
 
 const label = "com.plateletx.icloudsnap"
+const keychainService = "com.plateletx.icloudsnap.passphrase"
 
 func homeDir() string {
 	h, err := os.UserHomeDir()
@@ -146,6 +147,35 @@ func cmdCheck() int {
 	return 0
 }
 
+func getPassphrase() string {
+	out, err := exec.Command("security", "find-generic-password", "-w", "-s", keychainService).Output()
+	if err != nil {
+		return ""
+	}
+	return strings.TrimRight(string(out), "\r\n")
+}
+
+func cmdSetPassphrase() int {
+	fmt.Print("HomeBackup.sparsebundle 的密码（不回显）: ")
+	_ = exec.Command("stty", "-echo").Run()
+	r := bufio.NewReader(os.Stdin)
+	pw, _ := r.ReadString('\n')
+	_ = exec.Command("stty", "echo").Run()
+	fmt.Println()
+	pw = strings.TrimRight(pw, "\r\n")
+	if pw == "" {
+		fmt.Println("空密码，取消")
+		return 1
+	}
+	out, err := exec.Command("security", "add-generic-password", "-U", "-a", os.Getenv("USER"), "-s", keychainService, "-w", pw).CombinedOutput()
+	if err != nil {
+		fmt.Println("security add-generic-password:", err, strings.TrimSpace(string(out)))
+		return 1
+	}
+	fmt.Println("已存入登录钥匙串（service:", keychainService, "）")
+	return 0
+}
+
 func cmdRun() int {
 	start := time.Now()
 	if hot, why := detectHotspot(); hot {
@@ -161,7 +191,20 @@ func cmdRun() int {
 		return 1
 	}
 	fmt.Println("attaching", bundlePath())
-	if out, err := exec.Command("hdiutil", "attach", "-nobrowse", "-mountpoint", mountPoint(), bundlePath()).CombinedOutput(); err != nil {
+	pw := getPassphrase()
+	if pw == "" {
+		logLine("WARN no keychain passphrase; run: icloudsnap set-passphrase (interactive prompt may appear)")
+	}
+	attachArgs := []string{"attach", "-nobrowse", "-mountpoint", mountPoint()}
+	if pw != "" {
+		attachArgs = append(attachArgs, "-stdinpass")
+	}
+	attachArgs = append(attachArgs, bundlePath())
+	attachCmd := exec.Command("hdiutil", attachArgs...)
+	if pw != "" {
+		attachCmd.Stdin = strings.NewReader(pw + "\x00")
+	}
+	if out, err := attachCmd.CombinedOutput(); err != nil {
 		msg := "ERROR hdiutil attach: " + strings.TrimSpace(string(out))
 		logLine(msg)
 		fmt.Println(msg)
@@ -188,7 +231,7 @@ func cmdRun() int {
 		fmt.Println(err)
 		return 1
 	}
-	args := []string{"-aE", "--stats", "--delete"}
+	args := []string{"-a", "--stats", "--delete"}
 	if prev != "" {
 		args = append(args, "--link-dest="+prev)
 	}
@@ -307,6 +350,7 @@ func usage() {
   icloudsnap status          看最近日志和已有快照
   icloudsnap install-agent   安装每天 03:30 的 LaunchAgent
   icloudsnap uninstall-agent 卸载 LaunchAgent
+  icloudsnap set-passphrase  把稀疏包密码存进登录钥匙串（供无人值守挂载）
 
 环境变量: ICLOUDSNAP_KEEP 保留快照数（默认 10）`)
 }
@@ -327,6 +371,8 @@ func main() {
 		os.Exit(cmdInstallAgent())
 	case "uninstall-agent":
 		os.Exit(cmdUninstallAgent())
+	case "set-passphrase":
+		os.Exit(cmdSetPassphrase())
 	case "help", "-h", "--help":
 		usage()
 	default:

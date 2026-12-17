@@ -43,7 +43,7 @@ if [ -f "$SCRIPT_DIR/backup-excludes.txt" ]; then
   EXCLUDES+=( "--exclude-from=$SCRIPT_DIR/backup-excludes.txt" )
 fi
 
-RSYNC_ARGS=(-aE --stats --delete "${EXCLUDES[@]}")
+RSYNC_ARGS=(-a --stats --delete "${EXCLUDES[@]}")
 if [ "$DRY" = 1 ]; then RSYNC_ARGS+=(-n); fi
 
 echo "==> 同步 $HOME/ -> $DEST/"

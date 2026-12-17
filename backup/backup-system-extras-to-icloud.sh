@@ -32,7 +32,7 @@ DIRS=(
 for d in "${DIRS[@]}"; do
   echo "==> $d"
   sudo mkdir -p "$DEST$d"
-  sudo rsync -aE --stats "$d/" "$DEST$d/"
+  sudo rsync -a --stats "$d/" "$DEST$d/"
 done
 
 echo "==> 卸载"
