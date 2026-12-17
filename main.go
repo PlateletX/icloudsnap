@@ -238,7 +238,11 @@ func cmdRun() int {
 	args = append(args, "--exclude-from="+excludeFile(), homeDir()+"/", newdir+"/")
 	out, err := exec.Command("rsync", args...).CombinedOutput()
 	if err != nil {
-		logLine("FAIL rsync: " + strings.TrimSpace(string(out)))
+		msg := strings.ReplaceAll(strings.TrimSpace(string(out)), "\n", " | ")
+		if len(msg) > 500 {
+			msg = msg[:500]
+		}
+		logLine("FAIL rsync: " + msg)
 		fmt.Println(string(out))
 		return 1
 	}
@@ -267,12 +271,21 @@ func cmdStatus() int {
 	fmt.Printf("bundle: %s (exists=%v)\n", bundlePath(), func() bool { _, e := os.Stat(bundlePath()); return e == nil }())
 	ds := listSnapshotDirs()
 	if len(ds) == 0 {
-		fmt.Println("snapshots: (none)")
+		fmt.Println("snapshots: (卷未挂载；看下面 last success)")
 	} else {
 		fmt.Printf("snapshots (%d): %s\n", len(ds), strings.Join(ds, ", "))
 	}
 	b, err := os.ReadFile(logFile())
 	if err == nil {
+		lastOK := ""
+		for _, l := range strings.Split(string(b), "\n") {
+			if strings.Contains(l, "OK snapshot ") {
+				lastOK = strings.TrimSpace(l)
+			}
+		}
+		if lastOK != "" {
+			fmt.Println("last success:", lastOK)
+		}
 		lines := strings.Split(strings.TrimRight(string(b), "\n"), "\n")
 		if len(lines) > 30 {
 			lines = lines[len(lines)-30:]
