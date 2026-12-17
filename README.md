@@ -7,7 +7,7 @@ Drive 里 `HomeBackup.sparsebundle` 的 `rsync --link-dest` 时间点快照。
 
     cd /Users/plateletx/Desktop/Projects/icloudsnap && go build -trimpath -ldflags="-s -w" -o icloudsnap .
 
-项目目录：根目录是 Go CLI（main.go / go.mod / README.md / 已编译的 icloudsnap）；`backup/` 下是早先的 bash 脚本、排除清单、备份清单与 VST 清单。
+项目目录：根目录是 Go CLI（main.go / go.mod / README.md / main_test.go）；`backup/` 下是早先的 bash 脚本、排除清单、备份清单与 VST 清单。构建产物不放这里（`.gitignore` 已忽略 `/icloudsnap`）；装到 `~/.local/bin/icloudsnap`（本机 PATH 首位；`/usr/local/bin` 需要 sudo）。
 
 ## 命令
 
