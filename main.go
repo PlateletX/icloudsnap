@@ -31,8 +31,11 @@ func bundlePath() string {
 }
 func mountPoint() string   { return "/Volumes/HomeBackup" }
 func snapshotsDir() string { return filepath.Join(mountPoint(), "Snapshots") }
+func manifestsDir() string {
+	return filepath.Join(homeDir(), ".local", "share", "backup-manifests")
+}
 func excludeFile() string {
-	return filepath.Join(homeDir(), ".local", "share", "backup-manifests", "backup-excludes.txt")
+	return filepath.Join(manifestsDir(), "backup-excludes.txt")
 }
 func logFile() string {
 	return filepath.Join(homeDir(), ".local", "share", "backup-logs", "icloudsnap.log")
@@ -176,6 +179,34 @@ func cmdSetPassphrase() int {
 	return 0
 }
 
+func refreshLists() {
+	md := manifestsDir()
+	brew := "/opt/homebrew/bin/brew"
+	if _, err := os.Stat(brew); err != nil {
+		brew = "brew"
+	}
+	c := exec.Command(brew, "list")
+	c.Env = append(os.Environ(), "PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin")
+	if out, err := c.Output(); err != nil {
+		logLine("WARN refresh homebrew-list: " + err.Error())
+	} else if err := os.WriteFile(filepath.Join(md, "homebrew-list.txt"), out, 0644); err != nil {
+		logLine("WARN write homebrew-list: " + err.Error())
+	}
+	for _, s := range []string{"make-applications-list.py", "make-vst-plugin-list.py"} {
+		cmd := exec.Command("/usr/bin/python3", filepath.Join(md, s))
+		cmd.Dir = md
+		if out, err := cmd.CombinedOutput(); err != nil {
+			logLine("WARN refresh " + s + ": " + strings.ReplaceAll(strings.TrimSpace(string(out)), "\n", " | "))
+		}
+	}
+}
+
+func cmdRefreshLists() int {
+	refreshLists()
+	fmt.Println("lists refreshed")
+	return 0
+}
+
 func cmdRun() int {
 	start := time.Now()
 	if hot, why := detectHotspot(); hot {
@@ -190,6 +221,7 @@ func cmdRun() int {
 		fmt.Println(msg)
 		return 1
 	}
+	refreshLists()
 	fmt.Println("attaching", bundlePath())
 	pw := getPassphrase()
 	if pw == "" {
@@ -364,6 +396,7 @@ func usage() {
   icloudsnap install-agent   安装每天 03:30 的 LaunchAgent
   icloudsnap uninstall-agent 卸载 LaunchAgent
   icloudsnap set-passphrase  把稀疏包密码存进登录钥匙串（供无人值守挂载）
+  icloudsnap refresh-lists   手动重生成软件清单（applications / homebrew / vst）
 
 环境变量: ICLOUDSNAP_KEEP 保留快照数（默认 10）`)
 }
@@ -386,6 +419,8 @@ func main() {
 		os.Exit(cmdUninstallAgent())
 	case "set-passphrase":
 		os.Exit(cmdSetPassphrase())
+	case "refresh-lists":
+		os.Exit(cmdRefreshLists())
 	case "help", "-h", "--help":
 		usage()
 	default:
