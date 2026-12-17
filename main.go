@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -209,6 +210,12 @@ func cmdRefreshLists() int {
 
 func cmdRun() int {
 	start := time.Now()
+	// launchd 默认 maxfiles 256，rsync 会撞 "Too many open files"：把软限提到硬限
+	var rl syscall.Rlimit
+	if err := syscall.Getrlimit(syscall.RLIMIT_NOFILE, &rl); err == nil && rl.Cur < rl.Max {
+		rl.Cur = rl.Max
+		_ = syscall.Setrlimit(syscall.RLIMIT_NOFILE, &rl)
+	}
 	if hot, why := detectHotspot(); hot {
 		msg := "SKIP hotspot: " + why
 		logLine(msg)
@@ -357,6 +364,10 @@ func cmdInstallAgent() int {
   </dict>
   <key>StandardOutPath</key><string>%s</string>
   <key>StandardErrorPath</key><string>%s</string>
+  <key>SoftResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key><integer>65536</integer>
+  </dict>
 </dict>
 </plist>
 `, label, html.EscapeString(exe), html.EscapeString(logFile()), html.EscapeString(logFile()))
